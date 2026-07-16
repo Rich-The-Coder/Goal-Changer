@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7f1020" />
+  <title>Together — Accountability App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-profile="richard">
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">OUR ACCOUNTABILITY SPACE</p>
+        <h1>Together</h1>
+      </div>
+      <div class="sync-status" id="syncStatus">Local mode</div>
+    </header>
+
+    <nav class="profile-tabs" aria-label="Choose profile">
+      <button class="profile-tab active" data-profile="richard">Richard</button>
+      <button class="profile-tab" data-profile="alexis">Alexis ✨</button>
+    </nav>
+
+    <main>
+      <section class="hero-card">
+        <div>
+          <p class="hero-kicker" id="heroKicker">DISCIPLINE BUILDS FREEDOM</p>
+          <h2 id="heroTitle">Show up for yourself today.</h2>
+          <p id="heroText">Small wins count. Check off what matters and keep moving.</p>
+        </div>
+        <div class="progress-ring" id="progressRing" style="--progress: 0">
+          <span id="progressPercent">0%</span>
+          <small>complete</small>
+        </div>
+      </section>
+
+      <section class="stats-grid">
+        <article><strong id="totalGoals">0</strong><span>Goals</span></article>
+        <article><strong id="completedGoals">0</strong><span>Completed</span></article>
+        <article><strong id="openGoals">0</strong><span>Still open</span></article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div><p class="section-label">TODAY'S FOCUS</p><h3>Goal checklist</h3></div>
+          <button class="primary-btn" id="addGoalBtn">+ Add goal</button>
+        </div>
+        <form id="goalForm" class="goal-form hidden">
+          <input id="goalInput" maxlength="120" placeholder="What needs to get done?" required />
+          <select id="goalCategory">
+            <option>Personal</option><option>Fitness</option><option>Health</option><option>School</option><option>Work</option><option>Relationship</option><option>Money</option>
+          </select>
+          <button type="submit">Save</button>
+          <button type="button" class="ghost-btn" id="cancelGoalBtn">Cancel</button>
+        </form>
+        <div id="goalList" class="goal-list"></div>
+        <p class="empty-state" id="emptyGoals">No goals yet. Add your first win for today.</p>
+      </section>
+
+      <section class="panel notes-panel">
+        <div class="panel-heading">
+          <div><p class="section-label">REFLECTION</p><h3>Notes</h3></div>
+          <span class="save-note" id="noteSaved">Saved</span>
+        </div>
+        <textarea id="notes" placeholder="Write down thoughts, wins, setbacks, reminders, or what you need support with..."></textarea>
+      </section>
+
+      <section class="panel support-panel">
+        <div>
+          <p class="section-label">KEEP EACH OTHER IN THE LOOP</p>
+          <h3>Send a completion text</h3>
+          <p id="supportCopy">When you finish a goal, send a quick update directly from the app.</p>
+        </div>
+        <button class="text-btn" id="textPartnerBtn">Text partner</button>
+      </section>
+    </main>
+
+    <footer>Built for Richard & Alexis • One goal at a time</footer>
+  </div>
+
+  <dialog id="settingsDialog">
+    <form method="dialog" class="dialog-card">
+      <h3>Connection settings</h3>
+      <p>Phone numbers stay on this device and are only used to open your texting app.</p>
+      <label>Richard's phone<input id="richardPhone" type="tel" placeholder="8135551234"></label>
+      <label>Alexis's phone<input id="alexisPhone" type="tel" placeholder="8135555678"></label>
+      <label>Shared room code<input id="roomCode" maxlength="30" placeholder="our-private-space"></label>
+      <div class="dialog-actions"><button value="cancel" class="ghost-btn">Cancel</button><button value="default" id="saveSettingsBtn">Save</button></div>
+    </form>
+  </dialog>
+  <button class="settings-fab" id="settingsBtn" aria-label="Open settings">⚙</button>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

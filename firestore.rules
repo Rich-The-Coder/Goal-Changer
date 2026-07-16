@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Starter rule for a private shared app. Replace with Firebase Auth rules before public use.
+    match /accountabilityRooms/{roomId} {
+      allow read, write: if true;
+    }
+  }
+}
